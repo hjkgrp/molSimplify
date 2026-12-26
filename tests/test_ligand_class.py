@@ -1,3 +1,4 @@
+from molSimplify.Classes.globalvars import bondivdw
 from molSimplify.Classes.ligand import ligand
 
 
@@ -24,3 +25,8 @@ def test_ligand_class(resource_path_root):
 
     buried_vol = lig.percent_buried_vol()
     assert abs(buried_vol - 30.034) < 1e-3
+
+
+def test_bondi_radius_of_tin():
+    # Bondi, as listed on the page cited in globalvars.py
+    assert bondivdw["Sn"] == 2.17
